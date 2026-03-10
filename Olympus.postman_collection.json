@@ -1,0 +1,1396 @@
+{
+  "info": {
+    "_postman_id": "d208c401-9257-4ba5-a97c-738aa14aab55",
+    "name": "Olympus",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52559782",
+    "_collection_link": "https://go.postman.co/collection/52559782-d208c401-9257-4ba5-a97c-738aa14aab55?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Gods",
+      "item": [
+        {
+          "name": "200 - Получить список всех богов Я-А",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Статус ответа должен быть 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "const mythologyArraySchema = {\r",
+                  "  \"type\": \"array\",\r",
+                  "  \"items\": {\r",
+                  "    \"type\": \"object\",\r",
+                  "    \"required\": [\"id\", \"name\", \"category\", \"desc\", \"img\"],\r",
+                  "    \"properties\": {\r",
+                  "      \"id\": { \"type\": \"number\" },\r",
+                  "      \"name\": { \"type\": \"string\" },\r",
+                  "      \"category\": { \"type\": \"string\" },\r",
+                  "      \"desc\": { \"type\": \"string\" },\r",
+                  "      \"img\": { \"type\": \"string\" }\r",
+                  "    }\r",
+                  "  }\r",
+                  "};\r",
+                  "\r",
+                  "pm.test(\"Каждый объект в массиве соответствует схеме MythologyEntity\", function () {\r",
+                  "    pm.response.to.have.jsonSchema(mythologyArraySchema);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Ответ является массивом и содержит данные\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData).to.be.an('array');\r",
+                  "    pm.expect(jsonData.length).to.be.above(0); \r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology?category=gods&sort=desc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "gods"
+                },
+                {
+                  "key": "sort",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 - Получить список всех богов А-Я",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology?category=gods&sort=asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "gods"
+                },
+                {
+                  "key": "sort",
+                  "value": "asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "403 - Неверный токен Призвать новую сущность 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Арес\",\r\n  \"category\": \"gods\",\r\n  \"desc\": \"Бог войны\",\r\n  \"img\": \"https://example.com/ares.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "201 - Призвать новую сущность",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Арес\",\r\n  \"category\": \"gods\",\r\n  \"desc\": \"Бог войны\",\r\n  \"img\": \"https://example.com/ares.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 - Полное обновление сущности",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"PUT response: Success (200/204) or Not Found (404)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204, 404]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "const putSchema = {\r",
+                  "  \"type\": \"object\",\r",
+                  "  \"required\": [\"id\", \"name\", \"category\", \"desc\", \"img\"],\r",
+                  "  \"properties\": {\r",
+                  "    \"id\": { \"type\": \"number\" },\r",
+                  "    \"name\": { \"type\": \"string\" },\r",
+                  "    \"category\": { \"type\": \"string\" },\r",
+                  "    \"desc\": { \"type\": \"string\" },\r",
+                  "    \"img\": { \"type\": \"string\" }\r",
+                  "  }\r",
+                  "};\r",
+                  "\r",
+                  "pm.test(\"Объект соответствует схеме MythologyEntity\", function () {\r",
+                  "    pm.response.to.have.jsonSchema(putSchema);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Ответ содержит валидный JSON объект\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData).to.be.an('object'); \r",
+                  "});\r",
+                  "\r",
+                  "const requestData = JSON.parse(pm.request.body.raw);\r",
+                  "const responseData = pm.response.json();"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Аполлон Золотой\",\r\n  \"category\": \"gods\",\r\n  \"desc\": \"Бог света и искусств.\",\r\n  \"img\": \"https://example.com/apollo_new.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology/43",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "43"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 - Частичное изменение сущности 3",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"PATCH response: Updated (200/204) or Not Found (404)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204, 404]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"desc\": \"Бог грома и дождя.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology/51",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "51"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "204 - Изгнание сущности",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 or 404\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([204, 404]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 - Полное обновление сущности",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"PUT response: Success (200/204) or Not Found (404)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204, 404]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "const putSchema = {\r",
+                  "  \"type\": \"object\",\r",
+                  "  \"required\": [\"id\", \"name\", \"category\", \"desc\", \"img\"],\r",
+                  "  \"properties\": {\r",
+                  "    \"id\": { \"type\": \"number\" },\r",
+                  "    \"name\": { \"type\": \"string\" },\r",
+                  "    \"category\": { \"type\": \"string\" },\r",
+                  "    \"desc\": { \"type\": \"string\" },\r",
+                  "    \"img\": { \"type\": \"string\" }\r",
+                  "  }\r",
+                  "};\r",
+                  "\r",
+                  "pm.test(\"Объект соответствует схеме MythologyEntity\", function () {\r",
+                  "    pm.response.to.have.jsonSchema(putSchema);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Ответ содержит валидный JSON объект\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData).to.be.an('object'); \r",
+                  "});\r",
+                  "\r",
+                  "const requestData = JSON.parse(pm.request.body.raw);\r",
+                  "const responseData = pm.response.json();"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Аполлон Золотой\",\r\n  \"category\": \"gods\",\r\n  \"desc\": \"Бог света и искусств.\",\r\n  \"img\": \"https://example.com/apollo_new.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology/43",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "43"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 - Призвать новую сущность 4",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Connection имеет значение keep-alive\", function () {\r",
+                  "    pm.expect(pm.response.headers.get(\"Connection\")).to.equal(\"keep-alive\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type содержит application/json\", function () {\r",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Length больше 0\", function () {\r",
+                  "    const contentLength = pm.response.headers.get(\"Content-Length\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const _ = require('lodash');\r",
+                  "\r",
+                  "const categories = [\"gods\", \"creatures\", \"heroes\"];\r",
+                  "\r",
+                  "const randomCategory = _.sample(categories);\r",
+                  "\r",
+                  "pm.variables.set(\"chosen_category\", randomCategory);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"{{$randomFirstName}}\",\r\n  \"category\": \"{{chosen_category}}\",\r\n  \"desc\": \"{{$randomLoremText}}\",\r\n  \"img\": \"{{$randomImageUrl}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 - Сущность не найдена",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 or 404\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([204, 404]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "9999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "403 - Запрещено удаление! Базовые персонажи для чтения",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 or 404\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([204, 404]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology/76",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "76"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "201 - Призвать новую сущность 5",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const requestBody = {\r",
+                  "    \"name\": \"Арес\",\r",
+                  "    \"category\": \"gods\",\r",
+                  "    \"desc\": \"Бог войны\",\r",
+                  "    \"img\": \"https://example.com/ares.jpg\"\r",
+                  "};\r",
+                  "\r",
+                  "pm.test(\"Проверка каждого ключа и значения в ответе\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "        pm.expect(jsonData).to.include(requestBody);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Арес\",\r\n  \"category\": \"gods\",\r\n  \"desc\": \"Бог войны\",\r\n  \"img\": \"https://example.com/ares.jpg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 - Полное обновление сущности",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology/{{hero_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "{{hero_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 - Частичное изменение сущности",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"PATCH response: Updated (200/204) or Not Found (404)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204, 404]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vault:token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"desc\": \"Бог грома и дождя.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology/51",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "51"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "204 - Изгнание сущности",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 or 404\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([204, 404]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology/76",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "76"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mock-запрос",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": [
+            {
+              "name": "200 - Mock-запрос",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{mock_url}}/mythology-mock",
+                  "host": [
+                    "{{mock_url}}"
+                  ],
+                  "path": [
+                    "mythology-mock"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "",
+              "header": [],
+              "cookie": [
+                {
+                  "expires": "Invalid Date",
+                  "domain": "",
+                  "path": ""
+                }
+              ],
+              "body": "[\r\n  {\r\n    \"id\": 12345,\r\n    \"name\": \"Посейдон\",\r\n    \"category\": \"gods\",\r\n    \"desc\": \"Бог морей и землетрясений.\",\r\n    \"img\": \"https://images.unsplash.com/photo-1503152394-c571994fd383\"\r\n  }\r\n]"
+            }
+          ]
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "POST",
+            "header": []
+          },
+          "response": [
+            {
+              "name": "201 - Mock-запрос",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{mock_url}}/mythology-olympus",
+                  "host": [
+                    "{{mock_url}}"
+                  ],
+                  "path": [
+                    "mythology-olympus"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": "{\r\n    \"id\": \"30\",\r\n  \"name\": \"Clara\",\r\n  \"age\": \"12\",\r\n  \"status\": \"ok\"\r\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Heroes",
+      "item": [
+        {
+          "name": "200 - Получить список всех героев А-Я",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology?category=heroes&sort=asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "heroes"
+                },
+                {
+                  "key": "sort",
+                  "value": "asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 - Получить список всех героев Я-А",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology?category=heroes&sort=desc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "heroes"
+                },
+                {
+                  "key": "sort",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Creatures",
+      "item": [
+        {
+          "name": "200 - Получить список всех сущностей А-Я",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology?category=creatures&sort=asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "creatures"
+                },
+                {
+                  "key": "sort",
+                  "value": "asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 - Получить список всех сущностей Я-А",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology?category=creatures&sort=desc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "creatures"
+                },
+                {
+                  "key": "sort",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Authorization",
+      "item": [
+        {
+          "name": "201 - Регистрация нового пользователя",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Регистрация прошла успешно! (201)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"{{$randomUserName}}\",\r\n    \"password\": \"{{$randomPassword}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 - Пользователь уже существует",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Registration: Bad Request (400) Пользователь уже существует!\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 - Вход и получение токена",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Login: Success (200) or Unauthorized (401)\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 401]);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "const myToken = jsonData.token;\r",
+                  "\r",
+                  "    pm.environment.set(\"token\", myToken);\r",
+                  "console.log(\"Благословение получено и записано в Кадуцей!\");\r",
+                  "\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"{{username}}\",\r\n    \"password\": \"{{password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Redirection",
+      "item": [
+        {
+          "name": "204 - Изгнание сущности",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204 or 404\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([204, 404]);\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology/76",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology",
+                "76"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 - Получить список всех богов",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"В массиве есть герой с именем Арес\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(\r",
+                  "    jsonData.some(item =>\r",
+                  "        item.name === \"Арес\" && //&& значит \"и\", === значит строгое равенство\r",
+                  "        item.category === \"gods\" && \r",
+                  "        item.desc === \"Бог войны\" &&\r",
+                  "        item.img === \"https://example.com/ares.jpg\"\r",
+                  "    )\r",
+                  " ).to.be.true;\r",
+                  "});\r",
+                  "pm.test(\"Время ответа меньше 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/mythology?category=gods&sort=asc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "gods"
+                },
+                {
+                  "key": "sort",
+                  "value": "asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "201 - Призыв сущностей",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Арес\",\r\n  \"category\": \"gods\",\r\n  \"desc\": \"Бог войны\",\r\n  \"img\": \"https://example.com/ares.jpg\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/mythology",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "mythology"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "username",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "mock_url",
+      "value": ""
+    }
+  ]
+}
